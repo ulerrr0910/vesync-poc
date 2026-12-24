@@ -41,5 +41,11 @@ document.getElementById('fitbitLink').addEventListener('click', function (e) {
   this.href = 'vesync://fitbit?code=' + encodeURIComponent(c);
 });
 </script>
+
+<h2>3) FitBit direct callback test (no pending request)</h2>
+<a class="btn" href="vesync://fitbit?code=FAKE_TEST_CODE_12345">vesync://fitbit?code=FAKE_TEST_CODE_12345</a>
+<a class="btn" href="vesync://fitbit?code=FAKE&state=test">vesync://fitbit?code=FAKE&state=test (control)</a>
+<p class="note">Kalau VeSync terbuka dan mencoba exchange code (error / network call / loading),
+activity terima code tanpa pending request = vuln. Kalau tidak terjadi apa-apa = ada guard.</p>
 </body>
 </html>
